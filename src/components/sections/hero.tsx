@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
 import { Button } from "../ui/button";
-import { File, Github, Linkedin } from "lucide-react";
+import { File } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -11,18 +11,36 @@ import {
 import { usePreloader } from "../preloader";
 import { BlurIn, BoxReveal } from "../reveal-animations";
 import ScrollDownIcon from "../scroll-down-icon";
-import { SiGithub, SiLinkedin, SiX } from "react-icons/si";
+import { SiGithub, SiInstagram, SiThreads } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { config } from "@/data/config";
 
 import SectionWrapper from "../ui/section-wrapper";
 
-// preloader overlay covers hero while loading -> render plain so server html carries the text,
-// then swap to the animated wrappers at the same moment they used to mount
-const Blur = ({ animate, delay, children }: { animate: boolean; delay: number; children: React.ReactNode }) =>
+const Blur = ({
+  animate,
+  delay,
+  children,
+}: {
+  animate: boolean;
+  delay: number;
+  children: React.ReactNode;
+}) =>
   animate ? <BlurIn delay={delay}>{children}</BlurIn> : <div>{children}</div>;
-const Box = ({ animate, delay, children }: { animate: boolean; delay: number; children: React.JSX.Element }) =>
+
+const Box = ({
+  animate,
+  delay,
+  children,
+}: {
+  animate: boolean;
+  delay: number;
+  children: React.JSX.Element;
+}) =>
   animate ? (
-    <BoxReveal delay={delay} width="100%">{children}</BoxReveal>
+    <BoxReveal delay={delay} width="100%">
+      {children}
+    </BoxReveal>
   ) : (
     <div style={{ width: "100%" }}>{children}</div>
   );
@@ -43,69 +61,76 @@ const HeroSection = () => {
         >
           <div className="flex flex-col">
             <div>
-              <Blur animate={!isLoading} delay={0.7}>
-                <p
-                  className={cn(
-                    "md:self-start mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
-                    "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
-                  )}
-                >
-                  Hi, I am
-                  <br className="md:hidden" />
-                </p>
+              <Blur animate={!isLoading} delay={0.5}>
+                <div className="mb-4 flex items-center gap-4">
+                  <div className="relative h-20 w-20 md:h-24 md:w-24 overflow-hidden rounded-full border-2 border-slate-300 dark:border-zinc-700 shadow-lg">
+                    <img
+                      src="/assets/profile.png"
+                      alt="Foto Profil Syaifunnajah"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <p
+                    className={cn(
+                      "font-medium text-md text-slate-500 dark:text-zinc-400",
+                      "cursor-default sm:text-xl md:text-xl bg-clip-text"
+                    )}
+                  >
+                    Hi, I am
+                  </p>
+                </div>
               </Blur>
 
               <Blur animate={!isLoading} delay={1}>
                 <Tooltip delayDuration={300}>
                   <TooltipTrigger asChild>
                     <h1
+                      style={{ fontSize: "clamp(3rem, 5.2vw, 5rem)" }}
                       className={cn(
-                        "-ml-[6px] leading-none text-transparent text-slate-800 text-left",
-                        "font-bold text-7xl md:text-7xl lg:text-8xl xl:text-9xl",
-                        "cursor-default text-edge-outline font-display "
+                        "-ml-[4px] my-2 leading-none text-slate-800 dark:text-white text-left",
+                        "font-bold cursor-default text-edge-outline font-display"
                       )}
                     >
-                      {config.author.split(" ")[0]}
-                      <br className="md:block hiidden" />
-                      {config.author.split(" ")[1]}
+                      {config.author}
                     </h1>
                   </TooltipTrigger>
                   <TooltipContent
                     side="top"
                     className="dark:bg-white dark:text-black"
                   >
-                    theres something waiting for you in devtools
+                    Welcome to my portfolio!
                   </TooltipContent>
                 </Tooltip>
               </Blur>
-              {/* <div className="md:block hidden bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0 w-screen h-px animate-fade-right animate-glow" /> */}
+
               <Blur animate={!isLoading} delay={1.2}>
                 <p
                   className={cn(
-                    "md:self-start md:mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
-                    "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
+                    "md:self-start mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
+                    "cursor-default sm:text-lg md:text-xl max-w-md leading-relaxed"
                   )}
                 >
                   {config.tagline}
                 </p>
               </Blur>
             </div>
+
             <div className="mt-8 flex flex-col gap-3 w-fit">
               <Link
-                href={
-                  "https://drive.google.com/file/d/1MTSsUA8V7Po2AsNXT8kZ5sLOpzC8l7qm/view?usp=sharing"
-                }
+                href="/assets/cv-syaifunnajah.pdf"
                 target="_blank"
+                rel="noopener noreferrer"
                 className="flex-1"
               >
                 <Box animate={!isLoading} delay={2}>
                   <Button className="flex items-center gap-2 w-full">
                     <File size={24} />
-                    <p>Resume</p>
+                    <p>Resume / CV</p>
                   </Button>
                 </Box>
               </Link>
-              <div className="md:self-start flex gap-3">
+
+              <div className="md:self-start flex flex-wrap gap-3">
                 <Tooltip delayDuration={300}>
                   <TooltipTrigger asChild>
                     <Link href={"#contact"}>
@@ -118,34 +143,49 @@ const HeroSection = () => {
                     </Link>
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
-                    <p>pls 🥹 🙏</p>
+                    <p>Let&apos;s collaborate!</p>
                   </TooltipContent>
                 </Tooltip>
+
                 <div className="flex items-center h-full gap-2">
-                  <Link
-                    href={config.social.twitter}
-                    target="_blank"
-                  >
-                    <Button variant={"outline"}>
-                      <SiX size={24} />
-                    </Button>
-                  </Link>
                   <Link
                     href={config.social.github}
                     target="_blank"
                     className="cursor-can-hover"
+                    aria-label="GitHub"
                   >
-                    <Button variant={"outline"}>
-                      <SiGithub size={24} />
+                    <Button variant={"outline"} size="icon">
+                      <SiGithub size={20} />
                     </Button>
                   </Link>
                   <Link
                     href={config.social.linkedin}
                     target="_blank"
                     className="cursor-can-hover"
+                    aria-label="LinkedIn"
                   >
-                    <Button variant={"outline"}>
-                      <SiLinkedin size={24} />
+                    <Button variant={"outline"} size="icon">
+                      <FaLinkedin size={20} />
+                    </Button>
+                  </Link>
+                  <Link
+                    href={config.social.instagram}
+                    target="_blank"
+                    className="cursor-can-hover"
+                    aria-label="Instagram"
+                  >
+                    <Button variant={"outline"} size="icon">
+                      <SiInstagram size={20} />
+                    </Button>
+                  </Link>
+                  <Link
+                    href={config.social.threads}
+                    target="_blank"
+                    className="cursor-can-hover"
+                    aria-label="Threads"
+                  >
+                    <Button variant={"outline"} size="icon">
+                      <SiThreads size={20} />
                     </Button>
                   </Link>
                 </div>

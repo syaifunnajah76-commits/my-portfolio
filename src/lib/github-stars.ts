@@ -13,8 +13,8 @@ export async function getGithubStars(): Promise<number> {
     { headers: { Accept: "application/vnd.github+json" } },
   );
   if (!res.ok) {
-    throw new Error(`GitHub API responded with ${res.status}`);
-  }
+      return 0;
+    }
 
   const data = await res.json();
   if (typeof data.stargazers_count !== "number") {
