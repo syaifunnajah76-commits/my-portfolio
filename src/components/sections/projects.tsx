@@ -101,9 +101,10 @@ const ProjectCard = ({ project }: { project: Project }) => {
           {/* Scrollable content */}
           <div
             data-lenis-prevent
+            data-vaul-no-drag
             className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]"
           >
-            <div className="px-4 py-6 md:px-8 md:py-8 pb-12">
+            <div className="px-4 py-6 md:px-8 md:py-8 pb-16">
               {/* Tech stack */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}

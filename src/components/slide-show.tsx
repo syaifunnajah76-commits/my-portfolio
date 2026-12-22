@@ -7,6 +7,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+// @ts-ignore
 import "@splidejs/react-splide/css";
 
 import {
