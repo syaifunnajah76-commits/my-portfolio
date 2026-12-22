@@ -273,6 +273,58 @@ const projects: Project[] = [
       );
     },
   },
+  {
+    id: "rainsense-ai",
+    category: "Machine Learning & Web",
+    title: "RainSense AI — Prediksi Jas Hujan",
+    src: "/assets/projects-screenshots/rainsense-ai/landing.png",
+    screenshots: ["landing.png"],
+    skills: {
+      frontend: [
+        PROJECT_SKILLS.next,
+        PROJECT_SKILLS.ts,
+        PROJECT_SKILLS.tailwind,
+      ],
+      backend: [
+        PROJECT_SKILLS.python,
+      ],
+    },
+    live: "https://github.com/syaifunnajah76-commits/prediksi-jashujan", // ganti dengan link Vercel jika sudah di-deploy
+    github: "https://github.com/syaifunnajah76-commits/prediksi-jashujan",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono">
+            Dashboard analitik dan prediksi kebutuhan jas hujan di wilayah Jawa
+            Barat, Jawa Tengah, dan Jawa Timur berbasis data historis mingguan
+            (2021–2026) serta Google Trends menggunakan algoritma{" "}
+            <strong>Random Forest Regressor</strong>.
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <TypographyH3 className="my-4 mt-8">Fitur Utama</TypographyH3>
+          <ul className="font-mono mb-4 list-disc pl-5 space-y-1">
+            <li>
+              Ringkasan metrik puncak proyeksi, rata-rata tahunan, dan evaluasi
+              model AI (R² &amp; MAE).
+            </li>
+            <li>
+              Diagram tren historis dan proyeksi kebutuhan jas hujan interaktif
+              dengan Recharts.
+            </li>
+            <li>
+              Simulasi parameter cuaca mingguan (curah hujan, suhu, kelembapan)
+              secara real-time.
+            </li>
+          </ul>
+          <SlideShow
+            images={[
+              `${BASE_PATH}/rainsense-ai/landing.png`,
+            ]}
+          />
+        </div>
+      );
+    },
+  },
 ];
 
 export default projects;
