@@ -34,26 +34,30 @@ const ProjectsLinks = ({ live, repo }: { live?: string; repo?: string }) => {
       {live && live !== "#" && (
         <Link
           className="font-mono underline flex gap-2"
-          rel="noopener"
-          target="_new"
+          rel="noopener noreferrer"
+          target="_blank"
           href={live}
         >
           <Button variant={"default"} size={"sm"}>
-            Visit Website
-            <ArrowUpRight className="ml-3 w-5 h-5" />
+            <span className="flex items-center">
+              Visit Website
+              <ArrowUpRight className="ml-2 w-4 h-4" />
+            </span>
           </Button>
         </Link>
       )}
       {repo && repo !== "#" && (
         <Link
           className="font-mono underline flex gap-2"
-          rel="noopener"
-          target="_new"
+          rel="noopener noreferrer"
+          target="_blank"
           href={repo}
         >
           <Button variant={"default"} size={"sm"}>
-            Github
-            <ArrowUpRight className="ml-3 w-5 h-5" />
+            <span className="flex items-center">
+              Github
+              <ArrowUpRight className="ml-2 w-4 h-4" />
+            </span>
           </Button>
         </Link>
       )}
@@ -117,7 +121,7 @@ export type Project = {
   src: string;
   screenshots: string[];
   skills: { frontend: Skill[]; backend: Skill[] };
-  content: React.ReactNode | any;
+  content: React.ReactNode;
   github?: string;
   live: string;
 };
@@ -141,7 +145,7 @@ const projects: Project[] = [
     github: "https://github.com/syaifunnajah76-commits",
     get content() {
       return (
-        <div>
+        <div className="pb-10">
           <TypographyP className="font-mono text-2xl text-center">
             Sistem Monitoring Kualitas &amp; Ketinggian Air Tandon Berbasis IoT
             dan Android.
@@ -157,7 +161,7 @@ const projects: Project[] = [
           <TypographyH3 className="my-4 mt-8">
             Arsitektur Hardware &amp; Cloud Realtime
           </TypographyH3>
-          <p className="font-mono mb-2">
+          <p className="font-mono mb-4">
             Data pembacaan sensor dari ESP32 dikirim langsung ke Firebase
             Realtime Database secara berkala. Dilengkapi rangkaian Logic Level
             Converter 4-channel untuk menjaga keamanan komunikasi tegangan
@@ -201,10 +205,10 @@ const projects: Project[] = [
     github: "https://github.com/syaifunnajah76-commits",
     get content() {
       return (
-        <div>
+        <div className="pb-10">
           <TypographyP className="font-mono text-2xl text-center">
-            Platform Pelaporan Barang Hilang &amp; Temuan Kampus (lost &amp;
-            fund X parkir.umnu).
+            Platform Pelaporan Barang Hilang &amp; Temuan Kampus (Lost &amp;
+            Found UMNU).
           </TypographyP>
           <TypographyP className="font-mono">
             Aplikasi web responsif untuk memudahkan civitas akademika UMNU
@@ -217,7 +221,7 @@ const projects: Project[] = [
           <TypographyH3 className="my-4 mt-8">
             Optimasi Gambar &amp; Manajemen Dashboard
           </TypographyH3>
-          <p className="font-mono mb-2">
+          <p className="font-mono mb-4">
             Menggunakan Laravel dan Tailwind CSS dengan fitur kompresi otomatis
             foto unggahan menggunakan PHP GD agar hemat penyimpanan server,
             dashboard pemantauan status barang, serta filter kategori pencarian
@@ -247,7 +251,7 @@ const projects: Project[] = [
     github: "https://github.com/syaifunnajah76-commits",
     get content() {
       return (
-        <div>
+        <div className="pb-10">
           <TypographyP className="font-mono text-2xl text-center">
             Aplikasi Filter Kamera Interaktif Berbasis Deteksi Gestur Tangan.
           </TypographyP>
@@ -262,7 +266,7 @@ const projects: Project[] = [
           <TypographyH3 className="my-4 mt-8">
             Segmentasi Latar &amp; Efek Visual Dinamis
           </TypographyH3>
-          <p className="font-mono mb-2">
+          <p className="font-mono mb-4">
             Memanfaatkan MediaPipe Selfie Segmentation dan Hand Tracking untuk
             merender efek hujan HD, partikel hati, serta lampu laser disko di
             belakang subjek tanpa menutupi tubuh pengguna, disertai pemutaran
@@ -277,7 +281,7 @@ const projects: Project[] = [
     id: "rainsense-ai",
     category: "Machine Learning & Web",
     title: "RainSense AI — Prediksi Jas Hujan",
-    src: "/assets/projects-screenshots/rainsense-ai/landing.png",
+    src: `${BASE_PATH}/rainsense-ai/landing.png`,
     screenshots: ["landing.png"],
     skills: {
       frontend: [
@@ -285,15 +289,13 @@ const projects: Project[] = [
         PROJECT_SKILLS.ts,
         PROJECT_SKILLS.tailwind,
       ],
-      backend: [
-        PROJECT_SKILLS.python,
-      ],
+      backend: [PROJECT_SKILLS.python],
     },
-    live: "https://github.com/syaifunnajah76-commits/prediksi-jashujan", // ganti dengan link Vercel jika sudah di-deploy
+    live: "https://github.com/syaifunnajah76-commits/prediksi-jashujan",
     github: "https://github.com/syaifunnajah76-commits/prediksi-jashujan",
     get content() {
       return (
-        <div>
+        <div className="pb-10">
           <TypographyP className="font-mono">
             Dashboard analitik dan prediksi kebutuhan jas hujan di wilayah Jawa
             Barat, Jawa Tengah, dan Jawa Timur berbasis data historis mingguan
@@ -316,11 +318,7 @@ const projects: Project[] = [
               secara real-time.
             </li>
           </ul>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/rainsense-ai/landing.png`,
-            ]}
-          />
+          <SlideShow images={[`${BASE_PATH}/rainsense-ai/landing.png`]} />
         </div>
       );
     },
