@@ -6,7 +6,6 @@ import {
   ResponsiveDialogTrigger,
 } from "../ui/responsive-dialog";
 import { FloatingDock } from "../ui/floating-dock";
-import { ScrollArea } from "../ui/scroll-area";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
@@ -45,8 +44,6 @@ const ProjectCard = ({ project }: { project: Project }) => {
             onFocus={() => setIsHovered(true)}
             onBlur={() => setIsHovered(false)}
           >
-            {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
-                the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
             <ScrollingPreview
               src={project.src}
               alt={project.title}
@@ -66,15 +63,15 @@ const ProjectCard = ({ project }: { project: Project }) => {
           </div>
         </ResponsiveDialogTrigger>
 
-        <ResponsiveDialogContent className="md:max-w-4xl md:h-[85vh] md:!flex md:flex-col md:overflow-hidden md:p-0 md:gap-0">
+        <ResponsiveDialogContent className="w-full max-w-full md:max-w-4xl h-[90dvh] md:h-[85vh] !flex flex-col overflow-hidden p-0 gap-0">
           {/* Sticky header */}
-          <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-8 py-5">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-4 min-w-0">
-                <h4 className="font-display text-xl md:text-2xl font-bold text-foreground tracking-tight truncate">
+          <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-4 py-4 md:px-8 md:py-5">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 min-w-0">
+                <h4 className="font-display text-lg sm:text-xl md:text-2xl font-bold text-foreground tracking-tight break-words">
                   {project.title}
                 </h4>
-                <span className="shrink-0 text-[11px] uppercase tracking-widest text-muted-foreground border border-border rounded-full px-3 py-0.5">
+                <span className="w-fit shrink-0 text-[10px] md:text-[11px] uppercase tracking-widest text-muted-foreground border border-border rounded-full px-3 py-0.5">
                   {project.category}
                 </span>
               </div>
@@ -83,13 +80,14 @@ const ProjectCard = ({ project }: { project: Project }) => {
                   <Link
                     href={project.github}
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="text-xs text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
                   >
                     Source
                   </Link>
                 )}
                 {project.live && project.live !== "#" && (
-                  <Link href={project.live} target="_blank">
+                  <Link href={project.live} target="_blank" rel="noopener noreferrer">
                     <button className="group flex items-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-primary/80 transition-colors">
                       Visit
                       <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -101,14 +99,17 @@ const ProjectCard = ({ project }: { project: Project }) => {
           </div>
 
           {/* Scrollable content */}
-          <ScrollArea className="flex-1" type="always" data-lenis-prevent>
-            <div className="px-8 py-8">
+          <div
+            data-lenis-prevent
+            className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch]"
+          >
+            <div className="px-4 py-6 md:px-8 md:py-8 pb-12">
               {/* Tech stack */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 }}
-                className="flex flex-col md:flex-row gap-6 md:gap-10 mb-10"
+                className="flex flex-col md:flex-row gap-6 md:gap-10 mb-8 md:mb-10"
               >
                 {project.skills.frontend?.length > 0 && (
                   <div className="flex flex-col items-center md:items-start gap-2">
@@ -129,19 +130,19 @@ const ProjectCard = ({ project }: { project: Project }) => {
               </motion.div>
 
               {/* Divider */}
-              <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent mb-10" />
+              <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent mb-8 md:mb-10" />
 
               {/* Project content */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
+                className="w-full min-w-0 break-words"
               >
                 {project.content}
               </motion.div>
             </div>
-          </ScrollArea>
-
+          </div>
         </ResponsiveDialogContent>
       </ResponsiveDialog>
     </div>
