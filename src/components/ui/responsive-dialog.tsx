@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useMediaQuery } from "@/hooks/use-media-query";
 import {
   Dialog,
   DialogClose,
@@ -12,16 +11,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
 
 interface ResponsiveDialogProps {
   children: React.ReactNode;
@@ -29,31 +18,15 @@ interface ResponsiveDialogProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-const ResponsiveDialogContext = React.createContext(false);
-
 function ResponsiveDialog({
   children,
   open,
   onOpenChange,
 }: ResponsiveDialogProps) {
-  const isDesktop = useMediaQuery("(min-width: 768px)");
-
-  if (isDesktop) {
-    return (
-      <ResponsiveDialogContext.Provider value={true}>
-        <Dialog open={open} onOpenChange={onOpenChange}>
-          {children}
-        </Dialog>
-      </ResponsiveDialogContext.Provider>
-    );
-  }
-
   return (
-    <ResponsiveDialogContext.Provider value={false}>
-      <Drawer open={open} onOpenChange={onOpenChange}>
-        {children}
-      </Drawer>
-    </ResponsiveDialogContext.Provider>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      {children}
+    </Dialog>
   );
 }
 
@@ -61,13 +34,7 @@ function ResponsiveDialogTrigger({
   children,
   ...props
 }: React.ComponentProps<typeof DialogTrigger>) {
-  const isDesktop = React.useContext(ResponsiveDialogContext);
-
-  if (isDesktop) {
-    return <DialogTrigger {...props}>{children}</DialogTrigger>;
-  }
-
-  return <DrawerTrigger {...props}>{children}</DrawerTrigger>;
+  return <DialogTrigger {...props}>{children}</DialogTrigger>;
 }
 
 function ResponsiveDialogContent({
@@ -75,26 +42,16 @@ function ResponsiveDialogContent({
   className,
   ...props
 }: React.ComponentProps<typeof DialogContent>) {
-  const isDesktop = React.useContext(ResponsiveDialogContext);
-
-  if (isDesktop) {
-    return (
-      <DialogContent className={className} {...props}>
-        {children}
-      </DialogContent>
-    );
-  }
-
   return (
-    <DrawerContent className="max-h-[90dvh] flex flex-col overflow-hidden p-0">
-      <div
-        data-lenis-prevent
-        data-vaul-no-drag
-        className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] px-0 pb-6"
-      >
-        {children}
-      </div>
-    </DrawerContent>
+    <DialogContent
+      className={
+        className ??
+        "w-[95vw] max-w-4xl max-h-[88dvh] flex flex-col overflow-hidden p-0 gap-0 rounded-2xl"
+      }
+      {...props}
+    >
+      {children}
+    </DialogContent>
   );
 }
 
@@ -103,20 +60,10 @@ function ResponsiveDialogHeader({
   className,
   ...props
 }: React.ComponentProps<typeof DialogHeader>) {
-  const isDesktop = React.useContext(ResponsiveDialogContext);
-
-  if (isDesktop) {
-    return (
-      <DialogHeader className={className} {...props}>
-        {children}
-      </DialogHeader>
-    );
-  }
-
   return (
-    <DrawerHeader className={className} {...props}>
+    <DialogHeader className={className} {...props}>
       {children}
-    </DrawerHeader>
+    </DialogHeader>
   );
 }
 
@@ -125,20 +72,10 @@ function ResponsiveDialogFooter({
   className,
   ...props
 }: React.ComponentProps<typeof DialogFooter>) {
-  const isDesktop = React.useContext(ResponsiveDialogContext);
-
-  if (isDesktop) {
-    return (
-      <DialogFooter className={className} {...props}>
-        {children}
-      </DialogFooter>
-    );
-  }
-
   return (
-    <DrawerFooter className={className} {...props}>
+    <DialogFooter className={className} {...props}>
       {children}
-    </DrawerFooter>
+    </DialogFooter>
   );
 }
 
@@ -147,20 +84,10 @@ function ResponsiveDialogTitle({
   className,
   ...props
 }: React.ComponentProps<typeof DialogTitle>) {
-  const isDesktop = React.useContext(ResponsiveDialogContext);
-
-  if (isDesktop) {
-    return (
-      <DialogTitle className={className} {...props}>
-        {children}
-      </DialogTitle>
-    );
-  }
-
   return (
-    <DrawerTitle className={className} {...props}>
+    <DialogTitle className={className} {...props}>
       {children}
-    </DrawerTitle>
+    </DialogTitle>
   );
 }
 
@@ -169,20 +96,10 @@ function ResponsiveDialogDescription({
   className,
   ...props
 }: React.ComponentProps<typeof DialogDescription>) {
-  const isDesktop = React.useContext(ResponsiveDialogContext);
-
-  if (isDesktop) {
-    return (
-      <DialogDescription className={className} {...props}>
-        {children}
-      </DialogDescription>
-    );
-  }
-
   return (
-    <DrawerDescription className={className} {...props}>
+    <DialogDescription className={className} {...props}>
       {children}
-    </DrawerDescription>
+    </DialogDescription>
   );
 }
 
@@ -190,13 +107,7 @@ function ResponsiveDialogClose({
   children,
   ...props
 }: React.ComponentProps<typeof DialogClose>) {
-  const isDesktop = React.useContext(ResponsiveDialogContext);
-
-  if (isDesktop) {
-    return <DialogClose {...props}>{children}</DialogClose>;
-  }
-
-  return <DrawerClose {...props}>{children}</DrawerClose>;
+  return <DialogClose {...props}>{children}</DialogClose>;
 }
 
 export {
